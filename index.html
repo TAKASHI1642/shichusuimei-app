@@ -25,7 +25,7 @@
             const [birthPlace, setBirthPlace] = useState('tokyo');
             const [result, setResult] = useState(null);
             
-            const CORRECT_PASSWORD = 'meishiki2025';
+            const CORRECT_PASSWORD = 'meishiki2024';
             
             const handlePasswordSubmit = (e) => {
                 e.preventDefault();
@@ -343,45 +343,59 @@
                                   (gender === 'female' && yearTenkanInyo === '陰');
                 
                 // 立運の計算（次の節入りまたは前の節入りまでの日数）
-                const birthDate = new Date(year, month - 1, day);
+                // Date.UTCを使用してタイムゾーンの影響を排除
+                const birthDate = Date.UTC(year, month - 1, day);
                 const solarTerm = getSolarTermDateTime(year, month);
                 let termDate;
+                let targetYear = year;
+                let targetMonth = month;
                 
                 if (solarTerm) {
                     const termDay = solarTerm.day + solarTerm.dayCarry;
-                    termDate = new Date(year, month - 1, termDay);
                     
                     // 順行の場合は次の節入り、逆行の場合は前の節入り
                     if (isForward) {
                         // 生まれた日が節入り後なら次の月の節入りを使用
                         if (day >= termDay) {
-                            const nextMonth = month + 1;
-                            const nextYear = nextMonth > 12 ? year + 1 : year;
-                            const nextMonthValue = nextMonth > 12 ? 1 : nextMonth;
-                            const nextSolarTerm = getSolarTermDateTime(nextYear, nextMonthValue);
+                            targetMonth = month + 1;
+                            if (targetMonth > 12) {
+                                targetMonth = 1;
+                                targetYear = year + 1;
+                            }
+                            const nextSolarTerm = getSolarTermDateTime(targetYear, targetMonth);
                             if (nextSolarTerm) {
                                 const nextTermDay = nextSolarTerm.day + nextSolarTerm.dayCarry;
-                                termDate = new Date(nextYear, nextMonthValue - 1, nextTermDay);
+                                termDate = Date.UTC(targetYear, targetMonth - 1, nextTermDay);
+                            } else {
+                                termDate = Date.UTC(year, month - 1, termDay);
                             }
+                        } else {
+                            termDate = Date.UTC(year, month - 1, termDay);
                         }
                     } else {
                         // 逆行の場合は前の節入り
                         if (day < termDay) {
-                            const prevMonth = month - 1;
-                            const prevYear = prevMonth < 1 ? year - 1 : year;
-                            const prevMonthValue = prevMonth < 1 ? 12 : prevMonth;
-                            const prevSolarTerm = getSolarTermDateTime(prevYear, prevMonthValue);
+                            targetMonth = month - 1;
+                            if (targetMonth < 1) {
+                                targetMonth = 12;
+                                targetYear = year - 1;
+                            }
+                            const prevSolarTerm = getSolarTermDateTime(targetYear, targetMonth);
                             if (prevSolarTerm) {
                                 const prevTermDay = prevSolarTerm.day + prevSolarTerm.dayCarry;
-                                termDate = new Date(prevYear, prevMonthValue - 1, prevTermDay);
+                                termDate = Date.UTC(targetYear, targetMonth - 1, prevTermDay);
+                            } else {
+                                termDate = Date.UTC(year, month - 1, termDay);
                             }
+                        } else {
+                            termDate = Date.UTC(year, month - 1, termDay);
                         }
                     }
                 }
                 
-                // 節入りまでの日数を計算
-                const daysDiff = Math.abs(Math.floor((termDate - birthDate) / (1000 * 60 * 60 * 24)));
-                // 3日を1年として計算（簡易計算）
+                // 節入りまでの日数を計算（絶対値）
+                const daysDiff = Math.abs(Math.round((termDate - birthDate) / (1000 * 60 * 60 * 24)));
+                // 3日を1年として計算
                 const riun = Math.floor(daysDiff / 3);
                 
                 const monthTenkanIdx = tenkan.indexOf(monthPillar.tenkan);
