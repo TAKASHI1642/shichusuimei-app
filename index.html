@@ -25,8 +25,7 @@
             const [birthPlace, setBirthPlace] = useState('tokyo');
             const [result, setResult] = useState(null);
             
-            // パスワードを設定（変更したい場合はここを編集）
-            const CORRECT_PASSWORD = 'meishiki2024';
+            const CORRECT_PASSWORD = 'meishiki2025';
             
             const handlePasswordSubmit = (e) => {
                 e.preventDefault();
@@ -117,6 +116,59 @@
                 '辛': { '子': '沐浴', '丑': '冠帯', '寅': '建禄', '卯': '帝旺', '辰': '衰', '巳': '病', '午': '死', '未': '墓', '申': '絶', '酉': '胎', '戌': '養', '亥': '長生' },
                 '壬': { '子': '帝旺', '丑': '衰', '寅': '病', '卯': '死', '辰': '墓', '巳': '絶', '午': '胎', '未': '養', '申': '長生', '酉': '沐浴', '戌': '冠帯', '亥': '建禄' },
                 '癸': { '子': '建禄', '丑': '冠帯', '寅': '沐浴', '卯': '長生', '辰': '養', '巳': '胎', '午': '絶', '未': '墓', '申': '死', '酉': '病', '戌': '衰', '亥': '帝旺' }
+            };
+
+            const tenkanJuuniun = {
+                '甲': { '甲': '比肩', '乙': '劫財', '丙': '食神', '丁': '傷官', '戊': '偏財', '己': '正財', '庚': '偏官', '辛': '正官', '壬': '偏印', '癸': '印綬' },
+                '乙': { '甲': '劫財', '乙': '比肩', '丙': '傷官', '丁': '食神', '戊': '正財', '己': '偏財', '庚': '正官', '辛': '偏官', '壬': '印綬', '癸': '偏印' },
+                '丙': { '甲': '偏印', '乙': '印綬', '丙': '比肩', '丁': '劫財', '戊': '食神', '己': '傷官', '庚': '偏財', '辛': '正財', '壬': '偏官', '癸': '正官' },
+                '丁': { '甲': '印綬', '乙': '偏印', '丙': '劫財', '丁': '比肩', '戊': '傷官', '己': '食神', '庚': '正財', '辛': '偏財', '壬': '正官', '癸': '偏官' },
+                '戊': { '甲': '偏官', '乙': '正官', '丙': '偏印', '丁': '印綬', '戊': '比肩', '己': '劫財', '庚': '食神', '辛': '傷官', '壬': '偏財', '癸': '正財' },
+                '己': { '甲': '正官', '乙': '偏官', '丙': '印綬', '丁': '偏印', '戊': '劫財', '己': '比肩', '庚': '傷官', '辛': '食神', '壬': '正財', '癸': '偏財' },
+                '庚': { '甲': '偏財', '乙': '正財', '丙': '偏官', '丁': '正官', '戊': '偏印', '己': '印綬', '庚': '比肩', '辛': '劫財', '壬': '食神', '癸': '傷官' },
+                '辛': { '甲': '正財', '乙': '偏財', '丙': '正官', '丁': '偏官', '戊': '印綬', '己': '偏印', '庚': '劫財', '辛': '比肩', '壬': '傷官', '癸': '食神' },
+                '壬': { '甲': '食神', '乙': '傷官', '丙': '偏財', '丁': '正財', '戊': '偏官', '己': '正官', '庚': '偏印', '辛': '印綬', '壬': '比肩', '癸': '劫財' },
+                '癸': { '甲': '傷官', '乙': '食神', '丙': '正財', '丁': '偏財', '戊': '正官', '己': '偏官', '庚': '印綬', '辛': '偏印', '壬': '劫財', '癸': '比肩' }
+            };
+
+            const nachin = {
+                '甲子': '海中金', '乙丑': '海中金', '丙寅': '炉中火', '丁卯': '炉中火', '戊辰': '大林木', '己巳': '大林木',
+                '庚午': '路傍土', '辛未': '路傍土', '壬申': '剣鋒金', '癸酉': '剣鋒金', '甲戌': '山頭火', '乙亥': '山頭火',
+                '丙子': '澗下水', '丁丑': '澗下水', '戊寅': '城頭土', '己卯': '城頭土', '庚辰': '白蝋金', '辛巳': '白蝋金',
+                '壬午': '楊柳木', '癸未': '楊柳木', '甲申': '泉中水', '乙酉': '泉中水', '丙戌': '屋上土', '丁亥': '屋上土',
+                '戊子': '霹靂火', '己丑': '霹靂火', '庚寅': '松柏木', '辛卯': '松柏木', '壬辰': '長流水', '癸巳': '長流水',
+                '甲午': '砂中金', '乙未': '砂中金', '丙申': '山下火', '丁酉': '山下火', '戊戌': '平地木', '己亥': '平地木',
+                '庚子': '壁上土', '辛丑': '壁上土', '壬寅': '金箔金', '癸卯': '金箔金', '甲辰': '覆灯火', '乙巳': '覆灯火',
+                '丙午': '天河水', '丁未': '天河水', '戊申': '大駅土', '己酉': '大駅土', '庚戌': '釵釧金', '辛亥': '釵釧金',
+                '壬子': '桑柘木', '癸丑': '桑柘木', '甲寅': '大溪水', '乙卯': '大溪水', '丙辰': '沙中土', '丁巳': '沙中土',
+                '戊午': '天上火', '己未': '天上火', '庚申': '石榴木', '辛酉': '石榴木', '壬戌': '大海水', '癸亥': '大海水'
+            };
+
+            const getOusouShiinkyuu = (element, monthChishi) => {
+                const seasonMap = {
+                    '寅': '春', '卯': '春', '辰': '春',
+                    '巳': '夏', '午': '夏', '未': '夏',
+                    '申': '秋', '酉': '秋', '戌': '秋',
+                    '亥': '冬', '子': '冬', '丑': '冬'
+                };
+                const season = seasonMap[monthChishi];
+                const statusMap = {
+                    '春': { '木': '旺', '火': '相', '水': '休', '金': '囚', '土': '死' },
+                    '夏': { '火': '旺', '土': '相', '木': '休', '水': '囚', '金': '死' },
+                    '秋': { '金': '旺', '水': '相', '土': '休', '火': '囚', '木': '死' },
+                    '冬': { '水': '旺', '木': '相', '金': '休', '土': '囚', '火': '死' }
+                };
+                return statusMap[season][element] || '不明';
+            };
+
+            const getGetsureValue = (dayTenkan, monthChishi) => {
+                const juuniunValue = juuniun[dayTenkan][monthChishi];
+                const strengthMap = {
+                    '帝旺': '得令（最強）', '建禄': '得令（強）', '冠帯': '得令', '長生': '得令',
+                    '沐浴': '普通', '養': '普通', '胎': '失令', '絶': '失令',
+                    '墓': '失令', '死': '失令', '病': '失令', '衰': '失令'
+                };
+                return strengthMap[juuniunValue] || '普通';
             };
 
             const getLongitudeCorrection = (longitude) => {
@@ -281,6 +333,111 @@
                 };
             };
 
+            const calculateDaiun = (year, month, day, hour, gender) => {
+                const yearPillar = getYearPillar(year, month, day, hour);
+                const monthPillar = getMonthPillar(year, month, day, hour);
+                const dayPillar = calculateDayPillar(year, month, day);
+                
+                const yearTenkanInyo = inyo[yearPillar.tenkan];
+                const isForward = (gender === 'male' && yearTenkanInyo === '陽') || 
+                                  (gender === 'female' && yearTenkanInyo === '陰');
+                
+                // 立運の計算（次の節入りまたは前の節入りまでの日数）
+                const birthDate = new Date(year, month - 1, day);
+                const solarTerm = getSolarTermDateTime(year, month);
+                let termDate;
+                
+                if (solarTerm) {
+                    const termDay = solarTerm.day + solarTerm.dayCarry;
+                    termDate = new Date(year, month - 1, termDay);
+                    
+                    // 順行の場合は次の節入り、逆行の場合は前の節入り
+                    if (isForward) {
+                        // 生まれた日が節入り後なら次の月の節入りを使用
+                        if (day >= termDay) {
+                            const nextMonth = month + 1;
+                            const nextYear = nextMonth > 12 ? year + 1 : year;
+                            const nextMonthValue = nextMonth > 12 ? 1 : nextMonth;
+                            const nextSolarTerm = getSolarTermDateTime(nextYear, nextMonthValue);
+                            if (nextSolarTerm) {
+                                const nextTermDay = nextSolarTerm.day + nextSolarTerm.dayCarry;
+                                termDate = new Date(nextYear, nextMonthValue - 1, nextTermDay);
+                            }
+                        }
+                    } else {
+                        // 逆行の場合は前の節入り
+                        if (day < termDay) {
+                            const prevMonth = month - 1;
+                            const prevYear = prevMonth < 1 ? year - 1 : year;
+                            const prevMonthValue = prevMonth < 1 ? 12 : prevMonth;
+                            const prevSolarTerm = getSolarTermDateTime(prevYear, prevMonthValue);
+                            if (prevSolarTerm) {
+                                const prevTermDay = prevSolarTerm.day + prevSolarTerm.dayCarry;
+                                termDate = new Date(prevYear, prevMonthValue - 1, prevTermDay);
+                            }
+                        }
+                    }
+                }
+                
+                // 節入りまでの日数を計算
+                const daysDiff = Math.abs(Math.floor((termDate - birthDate) / (1000 * 60 * 60 * 24)));
+                // 3日を1年として計算（簡易計算）
+                const riun = Math.floor(daysDiff / 3);
+                
+                const monthTenkanIdx = tenkan.indexOf(monthPillar.tenkan);
+                const monthChishiIdx = chishi.indexOf(monthPillar.chishi);
+                const daiuns = [];
+                
+                for (let i = 0; i < 10; i++) {
+                    const offset = isForward ? i + 1 : -i - 1;
+                    const newTenkanIdx = (monthTenkanIdx + offset + 10) % 10;
+                    const newChishiIdx = (monthChishiIdx + offset + 12) % 12;
+                    
+                    daiuns.push({
+                        tenkan: tenkan[newTenkanIdx],
+                        chishi: chishi[newChishiIdx],
+                        startAge: riun + (i * 10),
+                        endAge: riun + (i * 10) + 9
+                    });
+                }
+                
+                return { daiuns, isForward, riun };
+            };
+
+            const calculateSaiun = (startYear, years = 10) => {
+                const saiuns = [];
+                for (let i = 0; i < years; i++) {
+                    const year = startYear + i;
+                    const baseYear = 1924;
+                    const yearOffset = year - baseYear;
+                    const tenkanIdx = yearOffset % 10;
+                    const chishiIdx = yearOffset % 12;
+                    saiuns.push({
+                        year,
+                        tenkan: tenkan[(tenkanIdx + 10) % 10],
+                        chishi: chishi[(chishiIdx + 12) % 12]
+                    });
+                }
+                return saiuns;
+            };
+
+            const calculateGetsun = (year) => {
+                const yearTenkanIdx = tenkan.indexOf(getYearPillar(year, 1, 1, 0).tenkan);
+                const monthTenkanBase = [2, 4, 6, 8, 0];
+                const baseIdx = monthTenkanBase[yearTenkanIdx % 5];
+                const getsuns = [];
+                for (let month = 1; month <= 12; month++) {
+                    const monthIdx = month - 2;
+                    const finalMonthIdx = monthIdx < 0 ? monthIdx + 12 : monthIdx;
+                    getsuns.push({
+                        month,
+                        tenkan: tenkan[(baseIdx + finalMonthIdx) % 10],
+                        chishi: chishi[(finalMonthIdx + 2) % 12]
+                    });
+                }
+                return getsuns;
+            };
+
             const calculateTsuuhen = (dayTenkan, targetTenkan) => {
                 const dayGogyou = gogyou[dayTenkan];
                 const targetGogyou = gogyou[targetTenkan];
@@ -337,12 +494,38 @@
                     hour: juuniun[dayTenkan][hourPillar.chishi]
                 };
 
+                const tenkanJuuniunStars = {
+                    year: tenkanJuuniun[dayTenkan][yearPillar.tenkan],
+                    month: tenkanJuuniun[dayTenkan][monthPillar.tenkan],
+                    day: tenkanJuuniun[dayTenkan][dayPillar.tenkan],
+                    hour: tenkanJuuniun[dayTenkan][hourPillar.tenkan]
+                };
+
+                const nachinData = {
+                    year: nachin[yearPillar.tenkan + yearPillar.chishi] || '不明',
+                    month: nachin[monthPillar.tenkan + monthPillar.chishi] || '不明',
+                    day: nachin[dayPillar.tenkan + dayPillar.chishi] || '不明',
+                    hour: nachin[hourPillar.tenkan + hourPillar.chishi] || '不明'
+                };
+
+                const dayElement = gogyou[dayTenkan];
+                const ousouStatus = getOusouShiinkyuu(dayElement, monthPillar.chishi);
+                const getsureStatus = getGetsureValue(dayTenkan, monthPillar.chishi);
+                const daiunData = calculateDaiun(year, month, day, hour, gender);
+                const saiunData = calculateSaiun(2025, 10);
+
                 setResult({
                     year: yearPillar,
                     month: monthPillar,
                     day: dayPillar,
                     hour: hourPillar,
                     juuniun: juuniunStars,
+                    tenkanJuuniun: tenkanJuuniunStars,
+                    nachin: nachinData,
+                    ousou: ousouStatus,
+                    getsure: getsureStatus,
+                    daiun: daiunData,
+                    saiun: saiunData,
                     birthInfo: { 
                         year, month, day, 
                         inputHour, inputMinute, 
@@ -356,7 +539,6 @@
                 });
             };
             
-            // 認証前のログイン画面
             if (!isAuthenticated) {
                 return (
                     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-red-50 flex items-center justify-center p-4">
@@ -404,7 +586,6 @@
                 );
             }
 
-            // 認証後のメインアプリ
             return (
                 <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-red-50 p-4 md:p-8">
                     <div className="max-w-6xl mx-auto">
@@ -478,24 +659,27 @@
                                     <h2 className="text-xl md:text-2xl font-bold text-amber-900 mb-4 text-center">命式</h2>
                                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
                                         {[
-                                            { title: '年柱', pillar: result.year, star: result.juuniun.year },
-                                            { title: '月柱', pillar: result.month, star: result.juuniun.month },
-                                            { title: '日柱', pillar: result.day, star: result.juuniun.day },
-                                            { title: '時柱', pillar: result.hour, star: result.juuniun.hour }
-                                        ].map(({ title, pillar, star }) => (
-                                            <div key={title} className="bg-white rounded-lg shadow-md p-3 md:p-4 border-2 border-amber-200">
-                                                <h3 className="text-center text-xs md:text-sm font-semibold text-amber-800 mb-2">{title}</h3>
+                                            { title: '年柱', pillar: result.year, chishiStar: result.juuniun.year, tenkanStar: result.tenkanJuuniun.year, nachin: result.nachin.year },
+                                            { title: '月柱', pillar: result.month, chishiStar: result.juuniun.month, tenkanStar: result.tenkanJuuniun.month, nachin: result.nachin.month },
+                                            { title: '日柱', pillar: result.day, chishiStar: result.juuniun.day, tenkanStar: result.tenkanJuuniun.day, nachin: result.nachin.day },
+                                            { title: '時柱', pillar: result.hour, chishiStar: result.juuniun.hour, tenkanStar: result.tenkanJuuniun.hour, nachin: result.nachin.hour }
+                                        ].map((item) => (
+                                            <div key={item.title} className="bg-white rounded-lg shadow-md p-3 md:p-4 border-2 border-amber-200">
+                                                <h3 className="text-center text-xs md:text-sm font-semibold text-amber-800 mb-2">{item.title}</h3>
                                                 <div className="space-y-2">
                                                     <div className="bg-gradient-to-r from-red-50 to-orange-50 p-2 md:p-3 rounded">
-                                                        <div className="text-2xl md:text-3xl font-bold text-center text-red-700">{pillar.tenkan}</div>
-                                                        <div className="text-xs text-center mt-1 text-gray-600">{gogyou[pillar.tenkan]}・{inyo[pillar.tenkan]}</div>
+                                                        <div className="text-2xl md:text-3xl font-bold text-center text-red-700">{item.pillar.tenkan}</div>
+                                                        <div className="text-xs text-center mt-1 text-gray-600">{gogyou[item.pillar.tenkan]}・{inyo[item.pillar.tenkan]}</div>
+                                                        <div className="text-xs text-center mt-1 text-purple-600 font-semibold">天干: {item.tenkanStar}</div>
                                                     </div>
                                                     <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-2 md:p-3 rounded">
-                                                        <div className="text-2xl md:text-3xl font-bold text-center text-blue-700">{pillar.chishi}</div>
-                                                        <div className="text-xs text-center mt-1 text-gray-600">{gogyou[pillar.chishi]}・{inyo[pillar.chishi]}</div>
+                                                        <div className="text-2xl md:text-3xl font-bold text-center text-blue-700">{item.pillar.chishi}</div>
+                                                        <div className="text-xs text-center mt-1 text-gray-600">{gogyou[item.pillar.chishi]}・{inyo[item.pillar.chishi]}</div>
+                                                        <div className="text-xs text-center mt-1 text-purple-600 font-semibold">地支: {item.chishiStar}</div>
                                                     </div>
-                                                    <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-2 rounded">
-                                                        <div className="text-sm md:text-base font-bold text-center text-purple-700">{star}</div>
+                                                    <div className="bg-gradient-to-r from-green-50 to-teal-50 p-2 rounded">
+                                                        <div className="text-xs text-center text-gray-600 mb-1">納音</div>
+                                                        <div className="text-sm md:text-base font-bold text-center text-green-700">{item.nachin}</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -530,133 +714,105 @@
                                             陰陽: <span className="font-semibold">{inyo[result.day.tenkan]}</span> / 
                                             十二運: <span className="font-semibold">{result.juuniun.day}</span>
                                         </div>
+                                        <div className="mt-3 grid grid-cols-2 gap-3">
+                                            <div className="bg-white p-3 rounded-lg">
+                                                <div className="text-xs text-gray-600 mb-1">旺相死囚休</div>
+                                                <div className="text-lg font-bold text-amber-700">{result.ousou}</div>
+                                            </div>
+                                            <div className="bg-white p-3 rounded-lg">
+                                                <div className="text-xs text-gray-600 mb-1">月令</div>
+                                                <div className="text-lg font-bold text-amber-700">{result.getsure}</div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
                                 <div className="bg-white rounded-xl shadow-lg p-4 md:p-6">
-                                    <h3 className="text-lg md:text-xl font-bold text-amber-900 mb-4">十二運星の強弱</h3>
-                                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                                        {[
-                                            { pillar: '年柱', star: result.juuniun.year },
-                                            { pillar: '月柱', star: result.juuniun.month },
-                                            { pillar: '日柱', star: result.juuniun.day },
-                                            { pillar: '時柱', star: result.juuniun.hour }
-                                        ].map(({ pillar, star }) => {
-                                            const starPower = {
-                                                '帝旺': { level: 100, color: 'bg-red-600', text: '最強' },
-                                                '建禄': { level: 90, color: 'bg-orange-500', text: '強' },
-                                                '冠帯': { level: 70, color: 'bg-yellow-500', text: '中強' },
-                                                '沐浴': { level: 50, color: 'bg-green-500', text: '中' },
-                                                '長生': { level: 60, color: 'bg-teal-500', text: '中' },
-                                                '養': { level: 40, color: 'bg-blue-400', text: '弱' },
-                                                '胎': { level: 30, color: 'bg-indigo-400', text: '弱' },
-                                                '絶': { level: 10, color: 'bg-purple-400', text: '最弱' },
-                                                '墓': { level: 20, color: 'bg-gray-500', text: '弱' },
-                                                '死': { level: 15, color: 'bg-gray-600', text: '弱' },
-                                                '病': { level: 25, color: 'bg-slate-500', text: '弱' },
-                                                '衰': { level: 35, color: 'bg-stone-500', text: '弱' }
-                                            };
-                                            const info = starPower[star];
-                                            return (
-                                                <div key={pillar} className="bg-gray-50 rounded-lg p-3">
-                                                    <div className="text-xs md:text-sm font-semibold text-gray-700 mb-2">{pillar}</div>
-                                                    <div className="text-base md:text-lg font-bold text-purple-700 mb-2">{star}</div>
-                                                    <div className="relative bg-gray-200 h-4 rounded-full overflow-hidden">
-                                                        <div className={`${info.color} h-full transition-all`} style={{ width: `${info.level}%` }} />
+                                    <h3 className="text-lg md:text-xl font-bold text-amber-900 mb-4">大運（10年周期の運勢）</h3>
+                                    <div className="mb-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                                        <div className="text-sm text-gray-700">
+                                            <span className="font-semibold">立運: {result.daiun.riun}歳</span>
+                                            <span className="ml-4 text-gray-600">
+                                                {result.daiun.isForward ? '順行（陽男・陰女）' : '逆行（陰男・陽女）'}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div className="overflow-x-auto">
+                                        <div className="flex gap-2 min-w-max pb-2">
+                                            {result.daiun.daiuns.map((daiun, idx) => (
+                                                <div key={idx} className="bg-gradient-to-b from-purple-50 to-pink-50 rounded-lg p-3 min-w-[100px] border border-purple-200">
+                                                    <div className="text-xs text-gray-600 text-center mb-1">
+                                                        {daiun.startAge}〜{daiun.endAge}歳
                                                     </div>
-                                                    <div className="text-xs text-gray-600 mt-1 text-center">{info.text}</div>
+                                                    <div className="text-2xl font-bold text-center text-purple-700">{daiun.tenkan}</div>
+                                                    <div className="text-2xl font-bold text-center text-blue-700">{daiun.chishi}</div>
+                                                    <div className="text-xs text-center mt-1 text-gray-600">
+                                                        {gogyou[daiun.tenkan]}{gogyou[daiun.chishi]}
+                                                    </div>
                                                 </div>
-                                            );
-                                        })}
+                                            ))}
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div className="bg-white rounded-xl shadow-lg p-4 md:p-6">
-                                        <h3 className="text-lg md:text-xl font-bold text-amber-900 mb-4">通変星</h3>
-                                        <div className="space-y-3">
-                                            {[
-                                                { pillar: '年干', tenkan: result.year.tenkan },
-                                                { pillar: '月干', tenkan: result.month.tenkan },
-                                                { pillar: '日干', tenkan: result.day.tenkan },
-                                                { pillar: '時干', tenkan: result.hour.tenkan }
-                                            ].map(({ pillar, tenkan: t }) => {
-                                                const tsuuhen = calculateTsuuhen(result.day.tenkan, t);
-                                                const colors = {
-                                                    '比肩': 'bg-blue-100 text-blue-800', '劫財': 'bg-blue-200 text-blue-900',
-                                                    '食神': 'bg-green-100 text-green-800', '傷官': 'bg-green-200 text-green-900',
-                                                    '偏財': 'bg-yellow-100 text-yellow-800', '正財': 'bg-yellow-200 text-yellow-900',
-                                                    '偏官': 'bg-red-100 text-red-800', '正官': 'bg-red-200 text-red-900',
-                                                    '偏印': 'bg-purple-100 text-purple-800', '印綬': 'bg-purple-200 text-purple-900'
-                                                };
-                                                return (
-                                                    <div key={pillar} className="flex items-center justify-between">
-                                                        <span className="text-xs md:text-sm font-medium text-gray-700">{pillar}（{t}）</span>
-                                                        <span className={`px-2 md:px-3 py-1 rounded-full text-xs md:text-sm font-semibold ${colors[tsuuhen]}`}>{tsuuhen}</span>
-                                                    </div>
-                                                );
-                                            })}
+                                <div className="bg-white rounded-xl shadow-lg p-4 md:p-6">
+                                    <h3 className="text-lg md:text-xl font-bold text-amber-900 mb-4">歳運（年運：2025年〜2034年）</h3>
+                                    <div className="overflow-x-auto">
+                                        <div className="grid grid-cols-5 md:grid-cols-10 gap-2">
+                                            {result.saiun.map((saiun, idx) => (
+                                                <div key={idx} className="bg-gradient-to-b from-blue-50 to-indigo-50 rounded-lg p-2 border border-blue-200">
+                                                    <div className="text-xs text-gray-600 text-center mb-1">{saiun.year}年</div>
+                                                    <div className="text-xl font-bold text-center text-red-700">{saiun.tenkan}</div>
+                                                    <div className="text-xl font-bold text-center text-blue-700">{saiun.chishi}</div>
+                                                </div>
+                                            ))}
                                         </div>
                                     </div>
+                                </div>
 
-                                    <div className="bg-white rounded-xl shadow-lg p-4 md:p-6">
-                                        <h3 className="text-lg md:text-xl font-bold text-amber-900 mb-4">性格傾向</h3>
-                                        <div className="space-y-3">
-                                            {(() => {
-                                                const characteristics = {
-                                                    '甲': { trait: '大木', desc: '真っ直ぐで正義感が強く、リーダーシップがある。' },
-                                                    '乙': { trait: '草花', desc: '柔軟で適応力があり、協調性に優れる。' },
-                                                    '丙': { trait: '太陽', desc: '明るく社交的で、人を惹きつける魅力がある。' },
-                                                    '丁': { trait: '灯火', desc: '繊細で思慮深く、芸術的センスがある。' },
-                                                    '戊': { trait: '山', desc: 'どっしりとして信頼でき、包容力がある。' },
-                                                    '己': { trait: '田畑', desc: '育成能力があり、地道な努力家。' },
-                                                    '庚': { trait: '鉄鉱石', desc: '意志が強く、義理堅い。' },
-                                                    '辛': { trait: '宝石', desc: '繊細で洗練された感性を持つ。' },
-                                                    '壬': { trait: '大河', desc: '度量が大きく、適応力がある。' },
-                                                    '癸': { trait: '雨露', desc: '優しく思いやりがあり、直感力に優れる。' }
-                                                };
-                                                const info = characteristics[result.day.tenkan];
-                                                const starDesc = {
-                                                    '帝旺': '最も勢いがある。自信に満ちリーダーシップを発揮。',
-                                                    '建禄': '実力を発揮できる。安定と成功を得やすい。',
-                                                    '冠帯': '成長期で活動的。社会的地位を得る。',
-                                                    '沐浴': '変化と成長の時期。感受性豊かで多才。',
-                                                    '長生': '新しい始まり。成長と発展の可能性。',
-                                                    '養': '育成期。地道な努力が実を結ぶ。',
-                                                    '胎': '準備期間。内面を充実させる。',
-                                                    '絶': '再生の前段階。リセットと新たなスタート。',
-                                                    '墓': '蓄積と熟成の時期。内省的になりやすい。',
-                                                    '死': '終わりと始まりの狭間。変化の時期。',
-                                                    '病': '試練の時期。困難を乗り越える力が試される。',
-                                                    '衰': '力が弱まる時期。謙虚さと忍耐が必要。'
-                                                };
-                                                return (
-                                                    <>
-                                                        <div className="bg-gradient-to-r from-amber-50 to-orange-50 p-3 md:p-4 rounded-lg">
-                                                            <div className="flex items-center justify-between mb-2">
-                                                                <span className="text-xl md:text-2xl font-bold text-amber-800">{result.day.tenkan}</span>
-                                                                <span className="text-xs md:text-sm font-semibold text-amber-700 bg-white px-2 md:px-3 py-1 rounded-full">{info.trait}</span>
-                                                            </div>
-                                                            <p className="text-xs md:text-sm text-gray-700">{info.desc}</p>
-                                                        </div>
-                                                        <div className="bg-gray-50 p-3 md:p-4 rounded-lg">
-                                                            <div className="text-xs md:text-sm font-semibold text-gray-700 mb-1">日柱の十二運星</div>
-                                                            <div className="text-base md:text-lg font-bold text-purple-700 mb-1">{result.juuniun.day}</div>
-                                                            <p className="text-xs text-gray-600">{starDesc[result.juuniun.day]}</p>
-                                                        </div>
-                                                    </>
-                                                );
-                                            })()}
+                                <div className="bg-white rounded-xl shadow-lg p-4 md:p-6">
+                                    <h3 className="text-lg md:text-xl font-bold text-amber-900 mb-4">月運（2025年の各月）</h3>
+                                    <div className="overflow-x-auto">
+                                        <div className="grid grid-cols-4 md:grid-cols-6 gap-2">
+                                            {calculateGetsun(2025).map((getsun, idx) => (
+                                                <div key={idx} className="bg-gradient-to-b from-green-50 to-teal-50 rounded-lg p-2 border border-green-200">
+                                                    <div className="text-xs text-gray-600 text-center mb-1">{getsun.month}月</div>
+                                                    <div className="text-lg font-bold text-center text-red-700">{getsun.tenkan}</div>
+                                                    <div className="text-lg font-bold text-center text-blue-700">{getsun.chishi}</div>
+                                                </div>
+                                            ))}
                                         </div>
                                     </div>
+                                    
+                                    <details className="mt-4">
+                                        <summary className="cursor-pointer text-sm text-amber-700 font-semibold hover:text-amber-900">
+                                            2026年〜2034年の月運を表示
+                                        </summary>
+                                        <div className="mt-4 space-y-4">
+                                            {[2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034].map(year => (
+                                                <div key={year}>
+                                                    <h4 className="text-md font-semibold text-gray-700 mb-2">{year}年</h4>
+                                                    <div className="grid grid-cols-4 md:grid-cols-6 gap-2">
+                                                        {calculateGetsun(year).map((getsun, idx) => (
+                                                            <div key={idx} className="bg-gradient-to-b from-green-50 to-teal-50 rounded-lg p-2 border border-green-200">
+                                                                <div className="text-xs text-gray-600 text-center mb-1">{getsun.month}月</div>
+                                                                <div className="text-lg font-bold text-center text-red-700">{getsun.tenkan}</div>
+                                                                <div className="text-lg font-bold text-center text-blue-700">{getsun.chishi}</div>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </details>
+                                </div>
+
+                                <div className="mt-8 text-center text-xs md:text-sm text-gray-600">
+                                    <p>※ 経度補正と節入り時刻は天文学的計算による近似値です。</p>
+                                    <p className="mt-1">詳細な鑑定には専門家にご相談ください。</p>
                                 </div>
                             </div>
                         )}
-
-                        <div className="mt-8 text-center text-xs md:text-sm text-gray-600">
-                            <p>※ 経度補正と節入り時刻は天文学的計算による近似値です。</p>
-                            <p className="mt-1">詳細な鑑定には専門家にご相談ください。</p>
-                        </div>
                     </div>
                 </div>
             );
